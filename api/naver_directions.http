@@ -1,0 +1,21 @@
+# Approximate public-place coordinates. Use the same vehicle access points for all providers.
+# @file-secret client_id env:NAVER_MAPS_CLIENT_ID
+# @file-secret client_secret env:NAVER_MAPS_CLIENT_SECRET
+
+### Suwon Station to Pangyo Station
+# @name suwon_pangyo
+# @tag live
+# @assert response.statusCode == 200
+GET https://maps.apigw.ntruss.com/map-direction/v1/driving?start=127.0003,37.2657&goal=127.1114,37.3948&cartype=1&option=traoptimal:trafast
+x-ncp-apigw-api-key-id: {{client_id}}
+x-ncp-apigw-api-key: {{client_secret}}
+Accept: application/json
+
+### Seoul City Hall to Yeouido Park
+# @name seoul_yeouido
+# @tag live
+# @assert response.statusCode == 200
+GET https://maps.apigw.ntruss.com/map-direction/v1/driving?start=126.9770,37.5665&goal=126.9261,37.5260&cartype=1&option=traoptimal:trafast
+x-ncp-apigw-api-key-id: {{client_id}}
+x-ncp-apigw-api-key: {{client_secret}}
+Accept: application/json
